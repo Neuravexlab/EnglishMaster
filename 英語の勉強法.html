@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語は「順番」と「感覚」で伸びる。やることは実はシンプルです。</title>
+<style>
+  :root {
+    --bg: #F7FAF8;
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --accent: #1A5C3A;
+    --accent-light: #E8F5EE;
+    --accent-mid: #3A8C5A;
+    --danger: #C0392B;
+    --danger-light: #FDF0EF;
+    --success: #1A5C3A;
+    --success-light: #E8F5EE;
+    --warn: #7A5C00;
+    --warn-light: #FDF8E8;
+    --rule: #D0E8D8;
+    --code-bg: #EFF7F2;
+    --radius: 8px;
+    --gap: 4.5em;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    padding: 0 1em;
+  }
+
+  .container { max-width: 740px; margin: 0 auto; padding: 3em 0 6em; }
+
+  h1 {
+    font-size: 1.7em; font-weight: 900; line-height: 1.5;
+    letter-spacing: -0.02em; color: var(--accent);
+    border-left: 6px solid var(--accent); padding-left: 0.6em; margin-bottom: 2em;
+  }
+
+  nav {
+    background: var(--accent-light); border-radius: var(--radius);
+    padding: 1.4em 1.8em; margin-bottom: var(--gap);
+    border-left: 4px solid var(--accent-mid);
+  }
+  nav p.nav-title { font-weight: 800; color: var(--accent); margin-bottom: 0.8em; font-size: 0.95em; letter-spacing: 0.05em; }
+  nav ol { margin: 0; padding-left: 1.4em; color: var(--accent); font-size: 0.93em; line-height: 2.2; }
+  nav a { color: var(--accent); text-decoration: none; }
+
+  h2 { font-size: 1.25em; font-weight: 800; color: var(--text); margin-top: var(--gap); margin-bottom: 1.2em; padding-bottom: 0.4em; border-bottom: 2px solid var(--rule); }
+  h2.chapter { font-size: 1.3em; background: var(--accent); color: #fff; padding: 0.5em 0.8em; border-radius: var(--radius); border: none; }
+  h3 { font-size: 1.05em; font-weight: 700; color: var(--accent); margin-top: var(--gap); margin-bottom: 0.8em; }
+
+  p { margin-bottom: var(--gap); color: var(--text); }
+
+  blockquote {
+    background: var(--accent-light); border-left: 4px solid var(--accent-mid);
+    border-radius: 0 var(--radius) var(--radius) 0; padding: 1.2em 1.4em; margin-bottom: var(--gap);
+  }
+  blockquote p { margin-bottom: 0.6em; color: var(--accent); font-weight: 600; }
+  blockquote p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--accent); font-weight: 700; }
+
+  pre {
+    background: var(--code-bg); border-radius: var(--radius); padding: 1.4em 1.6em;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', monospace;
+    font-size: 0.88em; line-height: 2.3; overflow-x: auto;
+    margin-bottom: var(--gap); white-space: pre-wrap; word-break: break-all;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: var(--gap); font-size: 0.92em; }
+  th { background: var(--accent); color: #fff; padding: 0.6em 0.8em; text-align: left; font-weight: 700; }
+  td { padding: 0.6em 0.8em; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--accent-light); }
+
+  table.compare th { background: var(--accent); color: #fff; }
+  table.compare td.misconception { color: #7AAA88; font-weight: 400; background: #F4FAF6; }
+  table.compare td.truth { color: var(--accent); font-weight: 800; font-size: 1.05em; background: var(--accent-light); }
+
+  hr { border: none; border-top: 2px solid var(--rule); margin: var(--gap) 0; }
+  ul, ol { padding-left: 1.6em; margin-bottom: var(--gap); }
+  li { margin-bottom: 0.5em; }
+
+  .how-label { display: inline-block; background: var(--accent); color: #fff; font-size: 0.78em; font-weight: 800; padding: 0.15em 0.55em; border-radius: 4px; margin-right: 0.4em; vertical-align: middle; letter-spacing: 0.05em; }
+
+  .how-block { margin-bottom: var(--gap); }
+  .how-block .step { margin-bottom: 2em; padding: 1.2em 1.4em; background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--accent-mid); }
+  .how-block .step-label { display: block; font-weight: 800; color: var(--accent); font-size: 0.9em; letter-spacing: 0.03em; margin-bottom: 0.6em; }
+  .how-block .step-body { color: var(--text); line-height: 2.1; }
+  .how-block .step-body .ex { display: block; background: var(--code-bg); border-radius: 4px; padding: 0.8em 1em; margin-top: 0.8em; font-size: 0.9em; line-height: 2.2; }
+
+  .scene-box { background: var(--accent-light); border-radius: var(--radius); padding: 1.4em 1.6em; margin-bottom: var(--gap); border: 1px solid var(--accent-mid); }
+  .scene-box .scene-label { font-size: 0.8em; font-weight: 800; color: var(--accent-mid); letter-spacing: 0.08em; margin-bottom: 0.6em; display: block; }
+  .scene-box p { margin-bottom: 0; color: var(--accent); font-style: italic; line-height: 2; }
+
+  /* 4ステップカード */
+  .step-flow { display: flex; flex-direction: column; gap: 0; margin-bottom: var(--gap); }
+  .step-card { display: flex; gap: 1em; align-items: flex-start; }
+  .step-card-inner { flex: 1; background: var(--surface); border-radius: var(--radius); border: 2px solid var(--accent-mid); padding: 1em 1.2em; }
+  .step-card-inner .sc-num { font-size: 0.75em; font-weight: 900; color: var(--accent-mid); letter-spacing: 0.06em; display: block; margin-bottom: 0.2em; }
+  .step-card-inner .sc-title { font-weight: 800; color: var(--accent); font-size: 1em; }
+  .step-card-inner .sc-body { font-size: 0.9em; color: var(--text); margin-top: 0.4em; line-height: 1.8; }
+  .step-arrow { display: flex; align-items: center; justify-content: center; padding: 0.3em 0; font-size: 1.5em; font-weight: 900; color: var(--accent-mid); align-self: stretch; }
+  .step-connector { display: flex; justify-content: center; padding: 0.2em 0; font-size: 1.4em; color: var(--accent-mid); font-weight: 900; }
+
+  /* 語順比較 */
+  .order-box { background: var(--surface); border-radius: var(--radius); border: 2px solid var(--accent-mid); padding: 1.4em 1.6em; margin-bottom: var(--gap); }
+  .order-box .ob-label { font-size: 0.8em; font-weight: 800; color: var(--accent-mid); letter-spacing: 0.08em; margin-bottom: 0.8em; display: block; }
+  .order-row { display: flex; gap: 0; margin-bottom: 0.6em; font-size: 0.9em; }
+  .order-row:last-child { margin-bottom: 0; }
+  .order-lang { flex-shrink: 0; width: 3.5em; font-weight: 800; color: var(--accent); padding-top: 0.1em; }
+  .order-blocks { display: flex; gap: 0.3em; flex-wrap: wrap; }
+  .ob { padding: 0.25em 0.7em; border-radius: 4px; font-weight: 700; font-size: 0.9em; }
+  .ob-s { background: #DCEEFB; color: #1A3A6B; }
+  .ob-v { background: #FBF0DC; color: #7A4500; }
+  .ob-o { background: #E8F5EE; color: var(--accent); }
+  .ob-c { background: #F5E8FB; color: #5A1A6B; }
+  .ob-note { color: #666; font-size: 0.85em; align-self: center; }
+
+  /* 習得レベル定義テーブル */
+  .level-table { width: 100%; border-collapse: collapse; margin-bottom: var(--gap); font-size: 0.9em; }
+  .level-table th { background: var(--accent); color: #fff; padding: 0.55em 0.9em; text-align: left; font-weight: 800; font-size: 0.88em; }
+  .level-table td { padding: 0.7em 0.9em; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.8; }
+  .level-table tr:nth-child(even) td { background: var(--accent-light); }
+  .level-table td.skill { font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .level-table td.ng { color: #999; font-size: 0.88em; }
+  .level-badge { display: inline-block; background: var(--accent); color: #fff; font-size: 0.75em; font-weight: 800; padding: 0.1em 0.5em; border-radius: 3px; margin-right: 0.3em; vertical-align: middle; }
+
+  .action-box { background: var(--accent); color: #fff; border-radius: var(--radius); padding: 2em 2em; margin-top: var(--gap); }
+  .action-box h3 { color: #fff; font-size: 1.15em; margin-top: 0; margin-bottom: 1em; }
+  .action-box p { color: #B8DCC8; margin-bottom: 1em; }
+  .action-box ol { color: #B8DCC8; }
+  .action-box li { margin-bottom: 0.6em; }
+  .action-box .note { margin-top: 1.4em; font-size: 0.92em; color: #8AC8A8; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 1em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>英語は「順番」と「感覚」で伸びる。<br>やることは実はシンプルです。</h1>
+
+<nav>
+  <p class="nav-title">目次</p>
+  <ol>
+    <li><a href="#intro">こんな経験、ありませんか</a></li>
+    <li><a href="#reason">なぜ英語だけ伸びないのか：本当の原因</a></li>
+    <li><a href="#level">各技能の「習得レベル」の定義</a></li>
+    <li><a href="#step">英語の正しい4ステップ</a></li>
+    <li><a href="#word">STEP 1｜単語：3個ずつ・毎日・必ずアウトプット</a></li>
+    <li><a href="#grammar">STEP 2｜文法：「道具」として使う最低限だけ</a></li>
+    <li><a href="#order">英語の語順が命な理由：ラテン語から始まる1500年の話</a></li>
+    <li><a href="#pronunciation">発音のコツ：正しく発音できる音しか聞き取れない</a></li>
+    <li><a href="#kaisetsu">STEP 3｜英文解釈：SVOCで1文を正確に読む</a></li>
+    <li><a href="#reading">STEP 4｜長文：丁寧に読む。それを速くするだけ</a></li>
+    <li><a href="#listen">「使える英語」への道：聞く＆話すを加える</a></li>
+  </ol>
+</nav>
+
+<h2 id="intro">こんな経験、ありませんか</h2>
+
+<p>英語の勉強に取り組んでいて、こんなことを感じたことはありますか？</p>
+
+<blockquote>
+  <p>「単語も覚えた、文法も勉強した、なのに長文が全然読めない」</p>
+  <p>「1文1文は訳せるのに、文章全体として何が言いたいのか分からない」</p>
+  <p>「勉強しているのに模試の点数が上がらない。もう才能の問題かと思い始めている」</p>
+  <p>「文法書を何周もしたのに、実際の英文に使えない」</p>
+</blockquote>
+
+<p>英語の点数が伸びないのは、才能でも努力不足でもありません。<strong>「勉強の順番」と「何を目的に勉強しているか」がズレているだけです。</strong></p>
+
+<p>英語は正しい順番で、正しい目的意識で取り組めば、やった分だけ確実に伸びる科目です。他の科目と比べても点数が安定しやすい。この記事では、その順番と目的を整理します。</p>
+
+<hr>
+
+<h2 id="reason">なぜ英語だけ伸びないのか：本当の原因</h2>
+
+<p>学校の英語の授業を思い浮かべてください。単語テスト・文法の授業・教科書の長文・英作文・リスニング……これらが全部同時並行で進んでいませんか？</p>
+
+<p>これが最大の問題です。<strong>単語・文法・英文解釈・長文読解はそれぞれが前の段階の上に乗っています。</strong>土台ができていないまま上を積もうとすると、何をやっても定着しません。</p>
+
+<table class="compare">
+  <tr><th>よくある思い込み</th><th>実際</th></tr>
+  <tr><td class="misconception">文法を徹底的にやり込めば英語ができるようになる</td><td class="truth">文法は「道具」。英文を読む・書くために使うもの。文法だけ勉強しても英語力はつかない</td></tr>
+  <tr><td class="misconception">長文をたくさん読めば読めるようになる</td><td class="truth">単語・文法・英文解釈の土台なしに長文を読んでも、単語を拾い集めるだけで終わる</td></tr>
+  <tr><td class="misconception">英語が読めないのは英語力の問題だ</td><td class="truth">単語も文法も解釈もできるのに長文が読めない→実は現代文力（論理的読解力）の問題</td></tr>
+  <tr><td class="misconception">早く読む練習をすれば速読力が上がる</td><td class="truth">丁寧に正確に読む練習を繰り返すことで、自然と速くなる。雑に読む癖は百害あって一利なし</td></tr>
+</table>
+
+<hr>
+
+<h2 id="level">各技能の「習得レベル」の定義</h2>
+
+<p>英語の勉強で「やった」と「できる」は全く別物です。勉強した量ではなく、<strong>「その技能が本当に使えるレベルに達しているか」</strong>が問われます。以下の基準で自分の現在地を確認してください。</p>
+
+<table class="level-table">
+  <tr><th style="width:18%">技能</th><th style="width:40%">✅ 習得できている状態</th><th>❌ まだ途中の状態（戻るべきサイン）</th></tr>
+  <tr>
+    <td class="skill">英単語</td>
+    <td>英語を見た瞬間に日本語の意味が<strong>即答</strong>できる。発音（アクセント含む）もすぐに出てくる。日本語を見て英語が言える（英作文・スピーキング用）</td>
+    <td class="ng">「あ、なんか見たことある」「えっと…たしか〜」という状態。意味が出てくるまで3秒以上かかる</td>
+  </tr>
+  <tr>
+    <td class="skill">英熟語</td>
+    <td>前置詞の「核となるイメージ」を理解していて、初見の熟語でも意味が推測できる。at・in・on・to・with・forなどの核をイメージで説明できる</td>
+    <td class="ng">熟語を丸暗記しているだけで、前置詞のイメージが分からない。「onがつく理由」「inとatの違い」が説明できない</td>
+  </tr>
+  <tr>
+    <td class="skill">英文法</td>
+    <td>各文法の仕組みを<strong>理解</strong>した上で、代表的な例文を<strong>日本語→英語の順で完全に暗唱</strong>できる。「〜を表現したいとき、どの文法を使うか」が選べる</td>
+    <td class="ng">文法書を読んで理解した気はするが、英作文で使えない。例文を見れば分かるが、自分では作れない</td>
+  </tr>
+  <tr>
+    <td class="skill">英文解釈</td>
+    <td>複雑な構文（関係代名詞・分詞構文・仮定法など）でもSVOCを正確に取れる。1文を正確に訳せる。<strong>演習量が鍵</strong>：解いた文の数が実力に直結する</td>
+    <td class="ng">簡単な文は読めるが、複文・長い修飾語がある文で構造が取れなくなる。なんとなく訳しているだけで、SVOCが言えない</td>
+  </tr>
+  <tr>
+    <td class="skill">長文読解</td>
+    <td><strong>スラッシュリーディング</strong>で意味のかたまりごとに区切りながら、後ろに戻らずに左から右へ意味が流れ込んでくる。返り読みしなくても理解できる</td>
+    <td class="ng">1文読むたびに前の文に戻る「返り読み」をしている。最後まで読んだとき、最初の内容を忘れている</td>
+  </tr>
+  <tr>
+    <td class="skill">リスニング</td>
+    <td>流れてくる英語を<strong>スラッシュリーディングと同じ感覚</strong>で、左から右に意味のかたまりとして理解できる。日本語に翻訳する時間なしに意味が入ってくる</td>
+    <td class="ng">英文を聞いて頭の中で日本語に訳している。訳している間に次の文が来て追いつけなくなる</td>
+  </tr>
+</table>
+
+<p>この表で「まだ途中」にチェックが入った技能がある場合、そこが現在の一番の弱点です。次のセクションで正しい順番を確認し、弱点から着手してください。</p>
+
+<hr>
+
+<h2 id="step">英語の正しい4ステップ</h2>
+
+<p>英語学習には明確な順番があります。この順番を守ることが「英語の勉強の9割」と言っても過言ではありません。</p>
+
+<div class="step-flow">
+  <div class="step-card">
+    <div class="step-card-inner">
+      <span class="sc-num">STEP 1</span>
+      <span class="sc-title">単語を覚える</span>
+      <div class="sc-body">すべての土台。単語が分からなければ何も始まらない。1冊を決めて、出る順に覚える。</div>
+    </div>
+  </div>
+  <div class="step-connector">↓</div>
+  <div class="step-card">
+    <div class="step-card-inner">
+      <span class="sc-num">STEP 2</span>
+      <span class="sc-title">文法の最低限を押さえる</span>
+      <div class="sc-body">英文のルールを知る。やり込みすぎない。「道具」として使える最低限でいい。</div>
+    </div>
+  </div>
+  <div class="step-connector">↓</div>
+  <div class="step-card">
+    <div class="step-card-inner">
+      <span class="sc-num">STEP 3</span>
+      <span class="sc-title">英文解釈で1文を正確に読む</span>
+      <div class="sc-body">SVOC構造を取りながら1文を正確に訳す練習。長文はこの積み重ね。</div>
+    </div>
+  </div>
+  <div class="step-connector">↓</div>
+  <div class="step-card">
+    <div class="step-card-inner">
+      <span class="sc-num">STEP 4</span>
+      <span class="sc-title">長文をたくさん読む</span>
+      <div class="sc-body">ここまで来れば理論上、長文は読める。難易度を上げながら量をこなす。</div>
+    </div>
+  </div>
+</div>
+
+<p>躓いたときは必ず前のステップに戻ってください。長文で詰まるなら英文解釈が弱い。英文解釈で詰まるなら単語か文法が弱い。</p>
+
+<hr>
+
+<h2 id="word" class="chapter">STEP 1｜単語：3個ずつ・毎日・必ずアウトプット</h2>
+
+<p>英語学習で最初にやること、そして最後まで続けることは単語です。長文を読むゴールから逆算すると、<strong>単語が分からなければ何もできません。</strong>知らない文字が並んでいる文章は暗号と同じです。どれだけ文法を知っていても、単語が分からなければ読めません。</p>
+
+<p>逆に言えば、単語さえ覚えれば世界が一変します。単語の意味が分かるだけで、文章の内容がおぼろげに見えてくる。これが英語学習の「最初の扉が開く瞬間」です。</p>
+
+<h3><span class="how-label">HOW</span> 単語帳1冊を決めて、出る順に覚える</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">長文に出てきた単語をノートにまとめる方法はやめる</span>
+    <div class="step-body">
+      学校でよくある「教科書の知らない単語を片っ端からノートに書き出す」方法は、勉強の効率が悪い。出る頻度がバラバラで、優先度の低い単語に時間を使ってしまう。
+      <span class="ex">
+        正しいやり方：<br>
+        「システム英単語」「ターゲット1900」など、出る順に並んでいる単語帳を1冊買う<br>
+        → 最初のページから、出現頻度の高い基礎単語を順番に覚えていく<br>
+        → 1冊を完璧に仕上げるだけで、長文に出てくる単語の大半が既知になる
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">1回に覚える量は3個。多すぎない</span>
+    <div class="step-body">
+      1ページ（5〜6単語）を一気に覚えようとすると脳がパンクして何も残らない。3個くらいが「頭に収まる」限界です。
+      <span class="ex">
+        具体的なルーティン例：<br>
+        お風呂に入る前 → 単語帳を開いて3個確認<br>
+        シャワーを浴びながら → その3個を声に出して反芻する<br>
+        これを毎日続けると：3個 × 365日 = 1095単語（大学受験の必要語数の半分以上）<br><br>
+        通学中の場合：<br>
+        家を出る前に3個覚える → 電車・自転車の途中で思い出してみる<br>
+        → 思い出せたらOK。思い出せなかったら次の停車時に確認
+      </span>
+      スモールステップに見えますが、続けることが最も重要です。1ページを何時間かけて眺めるより、3個を毎日繰り返す方が圧倒的に定着します。
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">「眺めて確認」ではなく「テスト形式」で覚える</span>
+    <div class="step-body">
+      単語帳を眺めて「あ、知ってる知ってる」と確認するだけでは覚えられません。脳は「使おうとした瞬間」に初めてその情報を重要だと認識します。
+      <span class="ex">
+        正しい覚え方の手順：<br>
+        ① 日本語の意味を隠す<br>
+        ② 英単語だけ見て意味を思い出そうとする（5〜10秒）<br>
+        ③ 言えなかった単語にチェックを入れる<br>
+        ④ 2周目以降はチェックが入っている単語だけを確認する<br><br>
+        「時間より回数」が鉄則。1時間かけて20単語を1周するより、20分で6周する方が圧倒的に覚えられる
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">英熟語は「前置詞の核イメージ」で理解する</span>
+    <div class="step-body">
+      熟語を丸暗記しようとすると数が多すぎて覚えられません。前置詞にはそれぞれ「核となるイメージ」があり、そのイメージを押さえると初見の熟語でも意味が推測できます。
+      <span class="ex">
+        主な前置詞の核イメージ：<br><br>
+        at  → 一点を「ピン」と指す（at 7:00, at school, look at〜）<br>
+        in  → 空間・範囲の「中に入っている」（in Tokyo, in 2024, interested in〜）<br>
+        on  → 表面に「接触している」（on the table, on Monday, focus on〜）<br>
+        to  → ある方向・目標へ「向かっていく」矢印（go to, listen to, talk to〜）<br>
+        for → 何かの「ために」方向を向く（study for, wait for, good for〜）<br>
+        with → 「一緒に」ある状態（with me, agree with, deal with〜）<br>
+        from → 起点から「離れていく」（from Tokyo, different from〜）<br><br>
+        例）look forward to〜（〜を楽しみに待つ）<br>
+        forward（前方）+ to（向かって）= 前のこと（未来）に向かって視線を向けている<br>
+        → 「楽しみにしている」というイメージが自然に作れる
+      </span>
+      熟語問題で悩んだとき、前置詞のイメージから意味を推測できるようになると、暗記の負担が大幅に減ります。
+    </div>
+  </div>
+</div>
+    <div class="step-body">
+      単語の意味だけ覚えても「使える英語」にはならない。発音・派生語・よく使う組み合わせ（コロケーション）をセットにすると記憶が安定します。
+      <span class="ex">
+        例）consider（考える）を覚える場合：<br>
+        発音：コンシダー（アクセントはシに）<br>
+        派生語：consideration（配慮）、considerate（思いやりのある）<br>
+        コロケーション：consider doing〜（〜することを考える）<br><br>
+        3つまとめて覚える方が、脳内で情報に「繋がり」ができて定着しやすい<br><br>
+        リスニング対策でも：自分が正しく発音できる単語しか聞き取れない<br>
+        → ネイティブの発音を真似て声に出して覚えることが、読解と聞き取り両方に効く
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="scene-box">
+  <span class="scene-label">📖 単語帳1冊を仕上げた後のあなた</span>
+  <p>模試の長文を開いたとき、ほとんどの単語の意味がパッと浮かぶ。知らない単語があっても、前後の文脈から推測できる。文章の内容がおぼろげではなくクリアに見える。これが「世界が変わる」瞬間です。英語が暗号から文章に変わります。</p>
+</div>
+
+<hr>
+
+<h2 id="grammar" class="chapter">STEP 2｜文法：「道具」として使う最低限だけ</h2>
+
+<p>文法は非常に重要です。ただし、<strong>文法書を隅から隅まで読み込むことに時間をかけすぎるのは間違いです。</strong></p>
+
+<p>文法はあくまで「英文を正確に読む・書くための道具」です。道具の説明書をいくら読んでも、道具を使えるようにはなりません。野球のルールブックを読んでも、バットを振れるようにはならないのと同じです。</p>
+
+<h3><span class="how-label">HOW</span> 文法の勉強で押さえるべき最低限</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">まず「品詞」の概念を理解する</span>
+    <div class="step-body">
+      英語の品詞は実はシンプルで、名詞・動詞・形容詞・副詞の4つでほぼすべてが説明できます。
+      <span class="ex">
+        名詞：物・人・概念の名前（dog, love, school）<br>
+        動詞：動きや状態（run, be, think）<br>
+        形容詞：名詞を「限定」する（beautiful, kind, tall）<br>
+        副詞：動詞・形容詞・文全体を修飾する（quickly, very）<br><br>
+        形容詞は「美しい」「優しい」など名詞をいろんな方向から限定している。<br>
+        「その犬」と言った瞬間、他の全部の犬が消えて1匹に絞られる。これが形容詞の仕事。<br><br>
+        この4つに全部の単語が当てはまります。「この単語は何の役割をしているか」を
+        意識しながら英文を読む習慣がつくと、構造が見えてきます。
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">SVOCの基本パターンを覚える</span>
+    <div class="step-body">
+      英文は必ずS（主語）V（動詞）で始まり、OC（目的語・補語）が続きます。この構造を理解することが英文解釈の土台です。
+      <span class="ex">
+        S（誰が）+ V（どうする）+ O（何を）+ C（どういう状態で）<br><br>
+        I     love    you.<br>
+        (S)  (V)    (O)<br><br>
+        She  made   him   happy.<br>
+        (S)  (V)   (O)    (C)<br><br>
+        まず「どれがSでどれがV」かを特定する練習をする。<br>
+        SVが特定できれば、文章の骨格（誰が何をした）が見える。
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">文法書は「辞書」として使う</span>
+    <div class="step-body">
+      文法書は最初から最後まで読むものではなく、英文解釈や長文を読んでいて「これどういう構造？」と詰まったときに引く辞書です。
+      <span class="ex">
+        間違った使い方：<br>
+        文法書を第1章から順番に読み込んで暗記しようとする<br>
+        → 全体像が見えないまま細部に沈む。定着しない<br><br>
+        正しい使い方：<br>
+        英文解釈の問題を解く → 分からない文法が出てきた → 文法書の該当箇所を引く<br>
+        → 「あ、これがその文法か」という文脈の中で理解する<br>
+        → 実際に使われた形で覚えた文法は、圧倒的に定着しやすい
+      </span>
+      文法問題の正解を丸暗記することもNG。目的は「この文法を理解すること」であって、「この問題の答えを覚えること」ではありません。
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<h2 id="order">英語の語順が命な理由：ラテン語から始まる1500年の話</h2>
+
+<p>英語を学ぶうえで、日本語との最大の違いは<strong>「語順」</strong>です。日本語は語順が変わっても意味が通じますが、英語は語順が変わると意味が変わります。なぜこんなに語順にこだわるのか。その答えは英語の「先祖」にあります。</p>
+
+<h3><span class="how-label">歴史①</span> すべての起源：ラテン語は語順が自由だった</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">ラテン語には格変化があったから語順が自由だった</span>
+    <div class="step-body">
+      現在の英語・ドイツ語・フランス語・スペイン語などは、もとをたどれば共通の祖先言語（インド・ヨーロッパ語族）に行き着きます。その流れの中でヨーロッパを席巻したのがラテン語です。
+      <span class="ex">
+        ラテン語の特徴：<br>
+        名詞の語尾が変化することで「誰が何をしたか」を表す（格変化）<br><br>
+        例）「犬が人を愛している」をラテン語で表す場合：<br>
+        canis（犬が）+ hominem（人を）+ amat（愛している）<br><br>
+        語順を変えても意味が変わらない：<br>
+        hominem canis amat → 同じ意味（語尾が変わらないから）<br>
+        amat hominem canis → 同じ意味<br><br>
+        語尾が「が・を・に」の役割をしているので、<br>
+        日本語と同じく語順が自由だったのです。
+      </span>
+      ラテン語は格変化を持つことで語順に縛られない柔軟な言語でした。この「格変化」こそが、英語との最大の違いを生む出発点です。
+    </div>
+  </div>
+</div>
+
+<h3><span class="how-label">歴史②</span> ゲルマン語族の誕生：格変化が崩れ始める</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">ゲルマン系の言語は格変化を「捨て」ていった</span>
+    <div class="step-body">
+      紀元前後、ゲルマン民族はラテン語の影響を受けながらも独自の言語（ゲルマン語）を発展させました。このゲルマン語がのちに枝分かれして、英語・ドイツ語・オランダ語・スウェーデン語などになります。
+      <span class="ex">
+        ゲルマン語族のざっくりした系譜：<br><br>
+        ゲルマン語（共通の祖先）<br>
+        ├─ 西ゲルマン語群<br>
+        │   ├─ 英語（English）← イギリス島で発展<br>
+        │   ├─ ドイツ語（Deutsch）<br>
+        │   └─ オランダ語（Nederlands）<br>
+        └─ 北ゲルマン語群<br>
+            ├─ スウェーデン語<br>
+            └─ ノルウェー語　など<br><br>
+        一方、フランス語・スペイン語・イタリア語はラテン語から直接生まれた<br>
+        「ロマンス語族」で、ゲルマン語族とは別系統です。
+      </span>
+      ゲルマン系の言語は時代が下るにつれて格変化が単純化・消滅していきました。格変化がなくなると、「誰が何をしたか」を伝える手段がなくなります。そこで生まれたのが「語順で意味を決める」というルールです。
+    </div>
+  </div>
+</div>
+
+<h3><span class="how-label">歴史③</span> 英語とドイツ語の違い：格変化をどこまで残したか</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">ドイツ語は格変化を残した。英語はほぼ捨てた</span>
+    <div class="step-body">
+      同じゲルマン語族でも、英語とドイツ語は格変化の「残り方」が大きく違います。
+      <span class="ex">
+        ドイツ語：格変化を4つ残した（主格・属格・与格・対格）<br>
+        → 語順がある程度自由（日本語寄り）<br>
+        → 「der Hund」（主格：犬が）と「den Hund」（対格：犬を）で語尾が変わる<br><br>
+        英語：格変化をほぼ捨てた（残っているのは代名詞だけ）<br>
+        → I / me / my の違いが格変化の名残り<br>
+           I（主格：私が）→ me（対格：私を）→ my（属格：私の）<br>
+        → 一般名詞には格変化がないので、語順だけが意味を決める<br><br>
+        「I love him.」と「He loves me.」の違いは<br>
+        語順だけで決まっている。
+      </span>
+      英語が「格変化をほぼ捨てた言語」だということが分かると、<strong>語順が命である理由が腑に落ちます。</strong>助詞もなく格変化もない英語は、語順を変えると誰が何をしたか完全に分からなくなるのです。
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">語順を揃えようという合意：S→V→O→Cの固定化</span>
+    <div class="step-body">
+      格変化が失われていく過程で、英語話者のあいだに「語順をこう決めよう」という暗黙の合意ができていきました。
+      <span class="ex">
+        英語の語順の合意：<br>
+        S（誰が）→ V（どうする）→ O（何を）→ C（どんな状態で）<br><br>
+        この順番を守ることで、格変化がなくても意味が通じる。<br>
+        逆に言えば、この順番を崩すと意味が崩壊する。<br><br>
+        比較：<br>
+        英語：I love you.（語順固定。変えると意味が変わる）<br>
+        ドイツ語：Ich liebe dich. / Dich liebe ich.（両方「私はあなたを愛している」）<br>
+        日本語：私はあなたを愛している。/ あなたを私は愛している。（両方OK）<br><br>
+        英語だけが語順を変えると意味が変わる。
+      </span>
+      英語の語順を「暗記するルール」ではなく「格変化を失った英語が作った代替システム」として理解すると、SVOCが当たり前のものとして染み込んできます。
+    </div>
+  </div>
+</div>
+
+<div class="order-box">
+  <span class="ob-label">📌 英語・ドイツ語・日本語の語順比較</span>
+  <div class="order-row">
+    <span class="order-lang">日本語</span>
+    <div class="order-blocks">
+      <span class="ob ob-s">私は</span>
+      <span class="ob ob-o">犬を</span>
+      <span class="ob ob-v">愛している</span>
+      <span class="ob-note">← 助詞あり・語順自由</span>
+    </div>
+  </div>
+  <div class="order-row" style="margin-top:0.7em">
+    <span class="order-lang">英語</span>
+    <div class="order-blocks">
+      <span class="ob ob-s">I</span>
+      <span class="ob ob-v">love</span>
+      <span class="ob ob-o">the dog.</span>
+      <span class="ob-note">← 格変化なし・語順固定</span>
+    </div>
+  </div>
+  <div class="order-row" style="margin-top:0.7em">
+    <span class="order-lang">ドイツ語</span>
+    <div class="order-blocks">
+      <span class="ob ob-s">Ich</span>
+      <span class="ob ob-v">liebe</span>
+      <span class="ob ob-o">den Hund.</span>
+      <span class="ob-note">← 格変化あり（den＝対格）・語順ある程度自由</span>
+    </div>
+  </div>
+</div>
+
+<h3><span class="how-label">なぜ？</span> doという動詞の正体</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">英語の動詞はもともと「原型＋do」という2語だった</span>
+    <div class="step-body">
+      大昔の英語では、動詞を述語として使うために原型の後ろに「do」をくっつけるルールがありました。これが面倒で省略されるようになった結果、否定文・疑問文になると突然 do が現れる現象が生まれました。
+      <span class="ex">
+        love（原型）→ love + do（述語として使える形）<br>
+        → 日常会話で do が省略 → I love you.<br><br>
+        否定・疑問になると省略されていた do が元の位置に戻る：<br>
+        I do not love you.（否定）<br>
+        Do you love me?（疑問）<br><br>
+        「疑問文では do をつける」という丸暗記ではなく<br>
+        「省略されていた do が元の位置に戻るだけ」と理解できると<br>
+        文法が1つのシステムとして見えてくる
+      </span>
+    </div>
+  </div>
+</div>
+
+<p>この語順の歴史を知っていると、英文を読むときに「左から右へ、語順通りに意味を受け取る」という姿勢が自然になります。日本語の感覚で後ろから前へ読もうとする癖が抜けていきます。</p>
+
+<hr>
+
+<h2 id="pronunciation">発音のコツ：正しく発音できる音しか聞き取れない</h2>
+
+<p>発音の勉強は「きれいに話すため」だけにあるのではありません。<strong>自分が正しく発音できる音しか、リスニングで聞き取れません。</strong>発音の精度を上げることは、リスニング力を上げることと直結しています。</p>
+
+<h3><span class="how-label">HOW</span> 発音を身につける具体的なポイント</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">① アクセント記号を読めるようにする</span>
+    <div class="step-body">
+      単語帳や辞書に書いてあるアクセント記号を確認する習慣をつけてください。日本語のカタカナ読みとアクセントが全く違う単語が大量にあります。
+      <span class="ex">
+        日本語読みとのズレの例：<br>
+        violin → バイオリン（日）→ ヴァイオリン（vi-O-lin、Oにアクセント）<br>
+        title  → タイトル（日）→ タイトゥ（TAI-tl、Tにアクセント、語末のleは「ゥ」）<br>
+        hotel  → ホテル（日）→ ホウテル（ho-TEL、Eにアクセント）<br>
+        café   → カフェ（日）→ カフェイ（ca-FEY、後ろにアクセント）<br><br>
+        カタカナ読みで覚えてしまうと、ネイティブの発音を聞いても<br>
+        別の単語に聞こえてしまう。
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">② 日本語にない英語の音を体に入れる</span>
+    <div class="step-body">
+      英語には日本語にない音がいくつかあります。これを知らないまま勉強すると、頭の中で日本語音に変換して聞き取りが歪みます。
+      <span class="ex">
+        特に重要な「日本語にない音」：<br><br>
+        【L と R の違い】<br>
+        L → 舌先を上の歯茎に当てて離す（light, love, long）<br>
+        R → 舌をどこにも触れさせず、喉の奥で巻く（right, run, road）<br>
+        rice（ご飯）と lice（シラミ）は発音が違う<br><br>
+        【V と B の違い】<br>
+        V → 上の歯を下唇に当てて摩擦を作る（very, voice, have）<br>
+        B → 両唇を閉じて破裂させる（big, book, best）<br>
+        「very good」を「べりぐっど」と言わない<br><br>
+        【th の発音】<br>
+        有声th（the, this, that）→ 舌先を上の歯の間に入れて声を出す<br>
+        無声th（think, thank, three）→ 舌先を歯に当てて息だけ出す<br><br>
+        【短母音 æ】<br>
+        cat, bad, man の「a」→ 口を横に広げて「エア」の中間音<br>
+        日本語の「ア」より口が横に広い
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">③ 音の連結・脱落・変化を知る</span>
+    <div class="step-body">
+      ネイティブのスピードで英語が聞き取れない理由の大半は、単語と単語が繋がって音が変化することを知らないためです。
+      <span class="ex">
+        【音の連結（リンキング）】<br>
+        子音で終わる単語＋母音で始まる単語 → つながって発音される<br>
+        "an apple" → アン・アップル ではなく → アナップル<br>
+        "look at it" → ルック・アット・イット ではなく → ルカリッ<br><br>
+        【音の脱落】<br>
+        語尾の子音が消えることがある<br>
+        "good morning" → グッド・モーニング ではなく → グッモーニン<br>
+        "want to" → ウォント・トゥー ではなく → ウォナ（wanna）<br><br>
+        【音の変化（フラッピング）】<br>
+        アメリカ英語で t が母音に挟まれると「ラ行」に近い音になる<br>
+        "water" → ウォーター ではなく → ウォーラー<br>
+        "better" → ベター ではなく → ベラー<br><br>
+        これを知っているだけでリスニングの聞こえ方が劇的に変わる
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">④ 音読とシャドーイングで「口を動かす」</span>
+    <div class="step-body">
+      発音は知識ではなく筋肉です。L と R の違いを頭で理解しても、口の筋肉が動かなければ発音できないし聞き取れません。毎日声に出す練習が唯一の上達法です。
+      <span class="ex">
+        毎日の発音練習メニュー（5〜10分）：<br><br>
+        ① 今日覚えた単語を声に出して3回読む（アクセント記号を確認してから）<br>
+        ② 英文解釈した英文を1段落、意味を思い浮かべながら音読する<br>
+        ③ 慣れてきたらネイティブの音声に続いてシャドーイングする<br><br>
+        「下手でいいから声に出す」が鉄則。<br>
+        きれいな発音を目指すより、「この音とこの音は違う」という<br>
+        意識を持ちながら毎日続けることの方が100倍重要
+      </span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<h2 id="kaisetsu" class="chapter">STEP 3｜英文解釈：SVOCで1文を正確に読む</h2>
+
+<p>単語と文法の土台ができたら、英文解釈に入ります。英文解釈とは、<strong>1文1文にSVOCを振りながら、文の構造を正確に把握すること</strong>です。</p>
+
+<p>長文はどれだけ長くても、1文1文の積み重ねです。1文を正確に読める力があれば、長文も読めます。1文が読めないのに長文を読もうとしても、単語を拾い集めるだけで終わります。</p>
+
+<h3><span class="how-label">HOW</span> 英文解釈の具体的なやり方</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">SVOCを振る練習を、1文ずつ丁寧にやる</span>
+    <div class="step-body">
+      英文解釈の教材（「英文読解入門基本はここだ！」「英文解釈の技術70」など）を使って、1文ずつSVOCを振る練習をします。
+      <span class="ex">
+        手順：<br>
+        ① 英文を読む<br>
+        ② まず主語S（誰が）を見つける<br>
+        ③ 動詞V（どうする）を見つける<br>
+        ④ 目的語O・補語Cがあれば特定する<br>
+        ⑤ 修飾語（副詞・関係代名詞など）がどこにかかるかを確認する<br>
+        ⑥ 日本語に訳す<br><br>
+        例）The book that she bought yesterday was interesting.<br>
+        S: The book<br>
+        V: was<br>
+        C: interesting<br>
+        修飾：that she bought yesterday → The book を修飾する関係代名詞節<br>
+        訳：彼女が昨日買った本は面白かった
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">和訳ノートを作る：構文を取ってから、きれいな日本語にする</span>
+    <div class="step-body">
+      英文解釈で大事なのは「訳の美しさ」ではなく「構造の正確さ」です。まず構文（SVOC）を取る。そのうえで自然な日本語に変換する。
+      <span class="ex">
+        2段階のノート例：<br><br>
+        【構造の下書き（直訳）】<br>
+        The fact / that he failed the exam / disappointed her.<br>
+        S: The fact（事実）<br>
+        同格節: that he failed the exam（彼が試験に落ちた）<br>
+        V: disappointed（失望させた）<br>
+        O: her（彼女を）<br>
+        直訳：「彼が試験に落ちたという事実が彼女を失望させた」<br><br>
+        【きれいな日本語】<br>
+        「彼の不合格を知って、彼女はがっかりした」<br><br>
+        まず構造を取る → 次に自然な日本語にする、の2段階。
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">文法書は「辞書」として横に置いて引く</span>
+    <div class="step-body">
+      英文解釈中に分からない文法が出てきたら、そこで初めて文法書を開いてください。「実際の文章に出てきた文法」を文脈ごと理解する方が、文法書を最初から読むより何倍も定着します。
+    </div>
+  </div>
+</div>
+
+<div class="scene-box">
+  <span class="scene-label">📖 英文解釈を積み重ねた後のあなた</span>
+  <p>英語の長文を開いたとき、複雑な文でも「主語はここで動詞はここ、関係代名詞がここからここまでSを修飾している」という構造が見えるようになっています。1文を正確に読む力は、長文を速く正確に読む力の土台です。</p>
+</div>
+
+<hr>
+
+<h2 id="reading" class="chapter">STEP 4｜長文：丁寧に読む。それを速くするだけ</h2>
+
+<p>単語・文法・英文解釈が揃えば、理論上、長文は読めます。ここからは量をこなしながら読解力を高める段階です。</p>
+
+<p>ただし1つ、絶対にやってはいけないことがあります。<strong>「なんとなく読む」「単語を拾い集めて意味を推測する」という読み方を習慣にしないことです。</strong></p>
+
+<h3><span class="how-label">HOW</span> 長文読解の正しいやり方</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">スラッシュリーディング：返り読みをやめる</span>
+    <div class="step-body">
+      長文を速く・正確に読むための最も重要な技術が「スラッシュリーディング」です。英語は語順通りに意味を取る言語なので、後ろに戻って読み直す「返り読み」は英語の構造に逆行しています。
+      <span class="ex">
+        スラッシュリーディングとは：<br>
+        意味のかたまりごとにスラッシュ（/）で区切り、区切りごとに意味を理解しながら前へ進む読み方<br><br>
+        例）The book / that she bought yesterday / was very interesting / to me.<br>
+        その本は / 彼女が昨日買った / とても面白かった / 私にとって<br><br>
+        ポイント：<br>
+        ① 1つの区切りを読んだら、後ろに戻らず前に進む<br>
+        ② 「この区切りは何を言っているか」をその場で処理する<br>
+        ③ 最初はゆっくり。慣れてきたら区切りが自動化される<br><br>
+        習得の目安：<br>
+        1文に1回も後ろに戻らず、左から右に意味が流れ込んでくる状態
+      </span>
+      リスニングもこれと同じ感覚です。流れてきた英語を「後ろに戻れない」状態で理解する訓練として、スラッシュリーディングは最高の準備になります。
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">丁寧に読むことを繰り返す。速さは後からついてくる</span>
+    <div class="step-body">
+      ピアノの練習と同じです。最初からテンポよく弾こうとしても弾けません。ゆっくり1音ずつ正確に弾く練習を繰り返すうちに、自然とテンポが上がります。英語の長文も同じです。
+      <span class="ex">
+        NGな読み方：<br>
+        「なんとなく速く読む」「知っている単語だけ拾う」「こんな感じかな、と推測で進む」<br>
+        → どこが分からないか自分で気づけなくなる<br>
+        → 難関大では「雑に読んだら間違える」問題が必ず用意されている<br><br>
+        正しい読み方：<br>
+        「1文ずつ、構造を意識しながら丁寧に読む」<br>
+        → これを繰り返すうちに、気づいたら速く読めるようになっている
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">英語が読めないのに点数が伸びない場合：現代文の読解力を疑う</span>
+    <div class="step-body">
+      単語も覚えた、文法も分かる、英文解釈もできる、なのに長文の問題が解けない。この場合、原因は英語ではなく「日本語で文章の意味を取る力」にあることがあります。
+      <span class="ex">
+        「この文章は何を言おうとしているか」を日本語で説明できますか？<br><br>
+        長文の問題は結局「この文章は何を言っているか」を問うものです。<br>
+        それが日本語でできないなら、英語でもできません。<br><br>
+        対処法：<br>
+        ① 日本語の文章を読んで「要約する」練習をする<br>
+        ② 論理の展開（原因→結果、主張→根拠、問題→解決）を意識して読む<br>
+        ③ これができるようになったら、英語の文章でも同じようにやる
+      </span>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<h2 id="listen" class="chapter">「使える英語」への道：聞く＆話すを加える</h2>
+
+<p>ここまでの4ステップは「読む力（受験英語）」の話です。しかし英語は本来、人と話すための言語です。<strong>「聞く・話す」を加えることで、英語は初めて「使える言語」になります。</strong></p>
+
+<p>読む練習だけで英語を勉強し続けると、頭では分かるのに「感覚で読める」レベルには到達しにくい。英語が「感覚で分かる」状態になるには、音として英語を体に入れることが必要です。</p>
+
+<h3><span class="how-label">HOW</span> 聞く・話すを加える具体的なやり方</h3>
+
+<div class="how-block">
+  <div class="step">
+    <span class="step-label">単語を覚えるときから、必ず声に出す</span>
+    <div class="step-body">
+      単語を目で見るだけでなく、声に出して覚えることでリスニング力も同時に鍛えられます。自分が発音できる単語しか聞き取れません。
+      <span class="ex">
+        毎日の単語学習に「声に出す」をプラスするだけ：<br>
+        ① 単語の発音をCDや音声アプリで確認する<br>
+        ② ネイティブの発音を真似して声に出す（下手でもいい）<br>
+        ③ アクセント記号を意識して「どこが強いか」を確認する<br><br>
+        例）title → タイトルではなく「タイトゥ」（Tの発音に注意）<br>
+        発音が変わると聞き取れるようになる
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">英文解釈した文を音読する</span>
+    <div class="step-body">
+      SVOCを取った英文を、意味を思い浮かべながら声に出して読む練習が最も効果的です。構造の理解と音の感覚が同時に養われます。
+      <span class="ex">
+        音読の手順：<br>
+        ① 英文解釈で構造・意味を理解する<br>
+        ② 意味を頭に思い浮かべながら英文を声に出して読む<br>
+        ③ 日本語を経由せず、英語のまま意味がイメージできるようになるまで繰り返す<br><br>
+        ゴール：dog と聞いた瞬間に「犬のイメージ」が直接浮かぶ状態<br>
+        日本語に翻訳してからイメージするのではなく、英語のまま意味が浮かぶ感覚<br>
+        これが「感覚で読める」状態の入口
+      </span>
+    </div>
+  </div>
+  <div class="step">
+    <span class="step-label">シャドーイング：聞きながら後を追って声に出す</span>
+    <div class="step-body">
+      英語の音声を聞きながら、0.5秒遅れで後を追って声に出す練習です。リスニングとスピーキングを同時に鍛えられます。
+      <span class="ex">
+        やり方：<br>
+        ① 英文解釈済みの英文（意味が分かっている英文）の音声を用意する<br>
+        ② 音声を流しながら、0.5秒遅れで声に出してついていく<br>
+        ③ 最初は1文から。慣れたら段落全体へ<br><br>
+        注意点：<br>
+        意味が分かっていない英文でシャドーイングしても効果が薄い。<br>
+        必ず「意味を理解してから音にする」順番で。
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="scene-box">
+  <span class="scene-label">📖 聞く・話すを加えた半年後のあなた</span>
+  <p>英語の長文を開いたとき、日本語に訳さなくても意味のイメージが浮かぶようになっています。英語の語順のまま、左から右に意味が流れ込んでくる感覚。これが「感覚で読める」状態です。英語が「解読するもの」から「読むもの」に変わる瞬間です。</p>
+</div>
+
+<hr>
+
+<div class="action-box">
+  <h3>📌 今日のアクションプラン</h3>
+  <p><strong>今日から始めることは1つだけです。単語帳を1冊決めて、今日の分3単語を覚えてください。</strong></p>
+  <ol>
+    <li>「システム英単語」か「ターゲット1900」を用意する（持っていなければ今日買う）</li>
+    <li>第1章の最初の3単語を開く</li>
+    <li>日本語の意味を隠して英語を見る → 意味を思い出す → 確認する</li>
+    <li>声に出して3回読む</li>
+    <li>明日、その3単語をもう一度テスト形式で確認してから次の3単語に進む</li>
+  </ol>
+  <p class="note">英語は「やれば必ず伸びる」科目です。そしていちばん安定する科目でもあります。今日の3単語が、半年後の世界を変えます。</p>
+</div>
+
+</div>
+</body>
+</html>
